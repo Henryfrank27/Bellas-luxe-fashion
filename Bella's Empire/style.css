@@ -1,0 +1,525 @@
+/* Reset basics */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: rgb(255, 255, 255);
+    background-color: #000;
+}
+
+/* Navigation Bar */
+.navbar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.2); /* Slight overlay for readability */
+}
+
+.logo img {
+    height: 40px; /* Adjust based on your logo */
+    justify-content: left;
+    padding-right: 5px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+nav ul li a.active {
+    border-bottom: 1px solid white;
+    padding-bottom: 5px;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background-image: linear-gradient(0,0,0,0.3),rgba(0,0,0,0.3),url('images/dress2.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    font-weight: 300;
+    letter-spacing: 15px;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 14px;
+    letter-spacing: 8px;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+/* Explore Button */
+.btn-explore {
+    display: inline-block;
+    padding: 12px 40px;
+    border: 1px solid white;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 4px;
+    transition: all 0.4s ease;
+}
+
+.btn-explore:hover {
+    background: white;
+    color: black;
+}
+
+.arrow {
+    margin-left: 10px;
+}
+.hero {
+    height: 100vh;
+    width: 100%;
+    /* 1. Try a dark grey fallback color */
+    background-color: #333; 
+    
+    /* 2. The Image Path - CHECK THIS FILENAME CAREFULLY */
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('images/dress1.jpg');
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Centering the text */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+footer{
+text-align:center;
+padding:10px;
+background:#111;
+color:white;
+}
+.collections-container {
+    padding: 50px 10%;
+    background-color: #000; /* Matching your dark theme */
+    color: #fff;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 7vw;
+    white-space: normal;
+    width: 100%;
+    text-align: center;
+    font-family: 'Montserrat', serif; /* Or your chosen serif font */
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    
+}
+
+.grid-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.outfit-card {
+    position: relative;
+    overflow: hidden;
+    height: 450px;
+    border: 1px solid #333;
+}
+
+.outfit-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* The Hover Effect */
+.outfit-card:hover img {
+    transform: scale(1.1);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.outfit-card:hover .overlay {
+    opacity: 1;
+}
+
+.overlay span {
+    border: 1px solid #fff;
+    padding: 10px 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+@media screen and (max-width: 768px) {
+    
+    /* 1. Shrink the Hero Title so it fits on one line */
+    .section-title, .hero-title {
+        font-size: 1.8rem !important;
+        letter-spacing: 4px !important;
+    }
+
+    /* 2. Adjust the Navigation */
+    nav ul {
+        flex-direction: column; /* Stacks Home, About, etc. vertically */
+        gap: 15px;
+        text-align: center;
+        padding: 20px 0;
+    }
+
+    /* 3. Make the Collection Grid 1 column instead of 3 */
+    .grid-wrapper {
+        grid-template-columns: 1fr !important; /* Forces images to be full width */
+        gap: 15px;
+        padding: 0 10px;
+    }
+
+    /* 4. Fix image heights for mobile */
+    .outfit-card {
+        height: 400px; /* Slightly shorter for vertical scrolling */
+    }
+
+    /* 5. Adjust the main "Bella's Luxe" text on the Home Page */
+    .hero-content h1 {
+        font-size: 1.5rem;
+        line-height: 1.4;
+    }
+}
+nav ul {
+  display: flex;
+  flex-direction: row;      /* Places links side-by-side */
+  justify-content: center;   /* Centers the links horizontally */
+  align-items: center;
+  gap: 20px;                /* Space between each link */
+  padding: 15px 0;
+  list-style: none;
+  width: 100%;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  font-size: 12px;          /* Small, elegant size */
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;      /* Prevents links from breaking onto two lines */
+}
+
+/* Mobile Responsive Adjustment */
+@media (max-width: 768px) {
+  nav ul {
+    gap: 10px;              /* Tighter spacing for small phone screens */
+    padding: 10px 5px;
+  }
+  
+  nav a {
+    font-size: 10px;        /* Slightly smaller text for mobile */
+  }
+}
+/* The main container */
+.dropdown-container {
+  position: relative;
+  display: inline-block;
+  text-align: center;
+  width: 100%; /* Centers the whole bar */
+  margin-top: 20px;
+}
+
+/* The 'Button' part of the nav */
+.menu-label {
+  color: white;
+  font-size: 14px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  padding: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* Subtle luxe line */
+}
+
+/* The hidden list of links */
+.dropdown-content {
+  display: none; /* Hidden by default */
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.95); /* Dark, high-end background */
+  width: 100%;
+  left: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 10;
+}
+
+/* Show the menu when hovering (or touching on mobile) */
+.dropdown-container:hover .dropdown-content {
+  display: block;
+}
+
+/* Styling the links inside the dropdown */
+.dropdown-content li a {
+  color: white;
+  padding: 15px;
+  text-decoration: none;
+  display: block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-content li a:hover {
+  background-color: #111; /* Slight highlight on hover */
+}
+/* 1. Style the hamburger container */
+.hamburger-icon {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px; /* Control the icon width */
+  height: 20px; /* Control the total height of the 3 lines */
+  float: right; /* Keeps it on the right side */
+  /* Remove any existing padding or background from .menu-label */
+  padding: 0;
+  border: none;
+}
+
+/* 2. Style the individual horizontal lines */
+.hamburger-icon span {
+  display: block;
+  width: 100%;
+  height: 2px; /* Thickness of the lines */
+  background-color: white; /* Line color */
+  border-radius: 2px; /* Smooth edges */
+}
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px; 
+  height: 20px; 
+  cursor: pointer;
+}
+
+.hamburger-icon span {
+  display: block;        /* This makes the line actually appear */
+  width: 100%;           /* Full width of the icon container */
+  height: 2px;           /* Thickness of the line */
+  background-color: #fff; /* White color so it's visible on dark */
+  border-radius: 2px;
+}
+/* 1. Hide the checkbox so it doesn't show up as a little box */
+.menu-checkbox {
+    display: none !important;
+}
+
+/* 2. Mobile logic for screens up to 768px wide */
+@media (max-width: 768px) {
+    /* Ensure the container allows the menu to drop down */
+    .dropdown-container {
+        position: relative;
+    }
+
+    /* Hide the menu links by default on mobile */
+    .dropdown-content {
+        display: none; 
+        position: absolute;
+        top: 60px; /* Adjust based on your header height */
+        left: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.95); /* Dark luxe background */
+        list-style: none;
+        padding: 20px 0;
+        margin: 0;
+        z-index: 1000;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* THE FIX: When the icon (label) is tapped, the checkbox is 'checked' 
+       This tells the menu to display */
+    .menu-checkbox:checked ~ .dropdown-content {
+        display: flex;
+    }
+
+    /* Style the links inside the mobile menu */
+    .dropdown-content li {
+        padding: 15px 0;
+        width: 100%;
+        text-align: center;
+    }
+}
+/* This ensures the overlay shows up on mobile when tapped */
+.outfit-card:hover .overlay, 
+.outfit-card:active .overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Optional: Add this to make the transition feel smoother on mobile */
+.outfit-card {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+/* --- 1. THE MOBILE MENU FIX (768px threshold) --- */
+.menu-checkbox {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .dropdown-container {
+        position: relative;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        list-style: none;
+        padding: 20px 0;
+        margin: 0;
+        z-index: 1000;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Shows menu when checkbox is checked */
+    .menu-checkbox:checked ~ .dropdown-content {
+        display: flex;
+    }
+
+    .dropdown-content li {
+        padding: 15px 0;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* --- 2. THE IMAGE OVERLAY FIX (Safari & Mobile) --- */
+
+/* Initial hidden state for the overlay */
+.overlay {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; /* Helps Safari not get confused */
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    /* Ensure your existing positioning (top, left, transform) stays in your main .overlay class */
+}
+
+/* The 'Target' area */
+.outfit-card {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-appearance: none;
+    outline: none; /* Removes Safari focus ring */
+    position: relative;
+}
+
+/* THE FIX: Trigger on Hover (Desktop), Active (Tap), and Focus (Safari Tabindex) */
+.outfit-card:hover .overlay, 
+.outfit-card:active .overlay,
+.outfit-card:focus .overlay {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto;
+}
+
+/* Optional: Slight image zoom on tap for a luxury feel */
+.outfit-card:active img,
+.outfit-card:focus img {
+    transform: scale(1.03);
+    transition: transform 0.5s ease;
+}
+.logo {
+  position: absolute;
+  top: 27px;   /* Distance from top */
+  left: 10px;   /* Distance from left edge */
+  z-index: 99; /* Ensures it stays on top of other elements */
+}
+/* Container for both boxes */
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px; /* Space between the two boxes */
+  padding: 40px 5%; /* Adjust 5% to get closer to the screen edges */
+  justify-content: center;
+}
+
+/* Individual box style */
+.about-box {
+  flex: 1;
+  min-width: 300px; /* Forces stack on mobile */
+  max-width: 500px; /* Keeps them from getting too wide on desktop */
+  background: #f9f9f9; /* Light background for contrast */
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Image styling */
+.image-placeholder img {
+  width: 100%;
+  height: 350px; /* Fixed height for consistency */
+  object-fit: cover; /* Crops image to fill the space perfectly */
+  display: block;
+}
+
+/* Text styling */
+.text-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.text-content h3 {
+  margin-top: 0;
+  font-family: 'Georgia', serif; /* Or your preferred brand font */
+  color: #333;
+}
+
+.text-content p {
+  color: #666;
+  line-height: 1.6;
+}
